@@ -68,7 +68,7 @@ class ComponentsTestCase(unittest.TestCase):
         SIZE_STRATEGY,
         strategies.builds(
             ValueConfig,
-            min_value=strategies.fractions().filter(lambda x: x >= 0),
+            min_value=strategies.fractions(min_value=0),
             binary_units=strategies.booleans(),
             exact_value=strategies.booleans(),
             max_places=strategies.integers(min_value=0, max_value=5),
