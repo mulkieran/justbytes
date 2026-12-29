@@ -48,7 +48,7 @@ class RangeTestCase(unittest.TestCase):
             ValueConfig,
             binary_units=strategies.booleans(),
             max_places=strategies.integers().filter(lambda x: x >= 0),
-            min_value=strategies.fractions().filter(lambda x: x >= 0),
+            min_value=strategies.fractions(min_value=0),
             exact_value=strategies.booleans(),
             unit=strategies.sampled_from(UNITS()),
         )

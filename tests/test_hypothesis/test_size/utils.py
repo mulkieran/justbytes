@@ -22,8 +22,7 @@ from hypothesis import strategies
 from justbytes import UNITS, Range
 
 NUMBERS_STRATEGY = strategies.one_of(
-    strategies.integers(),
-    strategies.fractions().map(lambda x: x.limit_denominator(100)),
+    strategies.integers(), strategies.fractions(max_denominator=100)
 )
 
 SIZE_STRATEGY = strategies.builds(
